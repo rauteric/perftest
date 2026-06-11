@@ -70,7 +70,7 @@ if IB_DM_DMABUF
 libperftest_a_SOURCES += src/dm_memory.c
 endif
 
-bin_PROGRAMS = ib_send_bw ib_send_lat ib_write_lat ib_write_bw ib_read_lat ib_read_bw ib_atomic_lat ib_atomic_bw
+bin_PROGRAMS = ib_send_bw ib_send_lat ib_write_lat ib_write_bw ib_read_lat ib_read_bw ib_atomic_lat ib_atomic_bw efa_pattern_bw
 bin_SCRIPTS = run_perftest_loopback run_perftest_multi_devices
 
 # Non-source man pages:
@@ -170,6 +170,9 @@ ib_atomic_lat_LDADD = libperftest.a $(LIBMATH) $(LIBMLX4) $(LIBMLX5) $(LIBEFA) $
 
 ib_atomic_bw_SOURCES = src/atomic_bw.c
 ib_atomic_bw_LDADD = libperftest.a $(LIBMATH) $(LIBMLX4) $(LIBMLX5) $(LIBEFA) $(LIBHNS) $(LIBNUMA)
+
+efa_pattern_bw_SOURCES = src/efa_pattern_bw.c
+efa_pattern_bw_LDADD = libperftest.a $(LIBMATH) $(LIBMLX4) $(LIBMLX5) $(LIBEFA) $(LIBHNS) $(LIBNUMA)
 
 if HAVE_RAW_ETH
 raw_ethernet_bw_SOURCES = src/raw_ethernet_send_bw.c

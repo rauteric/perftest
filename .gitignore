@@ -51,6 +51,7 @@ raw_ethernet_bw
 raw_ethernet_lat
 raw_ethernet_burst_lat
 raw_ethernet_fs_rate
+efa_pattern_bw
 
 #Debian Stuff
 debian/compat
